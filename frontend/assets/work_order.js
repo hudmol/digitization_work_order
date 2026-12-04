@@ -27,6 +27,15 @@ var setupButtonASpace2x = function() {
   the code below should account for all versions
 */
 $(document).on("loadedrecordform.aspace", function(event, $container) {
+  /* ArchivesSpace 5.x: new Tree class, no current() */
+  if (typeof(tree) !== 'undefined' && tree && typeof(tree.current) !== 'function') {
+    var current = tree.container && tree.container.querySelector('li.node.current');
+    if (current && /\/resources\/\d+$/.test(current.getAttribute('data-uri') || '')) {
+      setupButtonASpace2x();
+    }
+    return;
+  }
+
   if (typeof(tree) === 'undefined') {
     if (infiniteTree && infiniteTree.rootMeta.type == 'resource') {
       setupButtonASpace2x();
